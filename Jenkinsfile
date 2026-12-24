@@ -1,34 +1,34 @@
-pipeline{
+
+pipeline {
     agent any
 
-    environment{
+    environment {
         PYTHON = 'C:\\Users\\BRANDED PC\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
     }
 
-    stages{
-        stage('Checkout'){
+    stages {
+        stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Setup Python'){
+        stage('Setup Python') {
             steps {
-                bat"$(env.PYTHON)--version"
+                bat '"%PYTHON%" --version'
             }
         }
 
-        stage('Extract'){
+        stage('Extract') {
             steps {
-                bat"$(env.PYTHON) extract.py"
+                bat '"%PYTHON%" extract.py'
             }
         }
     }
 
-}
-
-post{
-    always{
-        echo 'Pipeline completed'
+    post {
+        always {
+            echo 'Pipeline completed'
+        }
     }
 }
